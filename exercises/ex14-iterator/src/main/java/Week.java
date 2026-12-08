@@ -1,5 +1,6 @@
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * Exercise (Chapter 7: Collections) — making a class {@code Iterable}.
@@ -32,16 +33,27 @@ public class Week implements Iterable<String> {
     return days[i];
   }
 
+  private class weekIterator implements Iterator<String> {
+    private int curIndex = 0;
+
+    @Override
+    public boolean hasNext() {
+      return curIndex < days.length;
+    }
+
+    @Override
+    public String next() {
+      if (hasNext()) {
+        return days[curIndex++];
+      } else {
+        throw new NoSuchElementException();
+      }
+    }
+  }
+
   @Override
   public Iterator<String> iterator() {
-    // TODO: return an Iterator<String> that yields days[0], days[1], ... in
-    //       order. The usual approach is a small (nested) class that implements
-    //       Iterator<String>:
-    //         - hasNext() reports whether any days remain;
-    //         - next() returns the next day and advances, or throws
-    //           java.util.NoSuchElementException if none remain.
-    //       Replace the empty iterator below with an instance of your class.
-    return Collections.emptyIterator();
+    return new weekIterator();
   }
 
   /** Prints each day of the week, one per line. */
